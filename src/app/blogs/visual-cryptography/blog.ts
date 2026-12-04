@@ -5,7 +5,7 @@ export const blog: BlogMeta = {
   title: "Visual Cryptography",
   description: "Implementing visual cryptography in javascript and explaining the concept behind it.",
   date: "December 4, 2026",
-  readingTime: "12 min read",
+  readingTime: "10 min read",
   category: "cryptography",
   tags: ["cryptography", "writing", "p5js", "visual-cryptography"],
 };
