@@ -38,7 +38,7 @@ export default function FluidSimulation() {
                 This semester at uni, I had a few math courses, one being algebraic structures.
                 Implementation of this particular cryptographic technique doesn't necessarily
                 require an understanding of algebraic structures. I happened to like the subject
-                and knew of it's applications in cryptography, and casually explored cool cryptography
+                and knew of its applications in cryptography, and casually explored cool cryptography
                 techniques, visual cryptography caught my eye in particular (no pun intended).
             </p>
 
@@ -61,7 +61,7 @@ export default function FluidSimulation() {
 
             <p>
                 It's a concept in cryptography, where we have split our secret
-                token into shares among a group, such that no indivisual person
+                token into shares among a group, such that no individual person
                 alone holds any intelligible information about the secret.
             </p>
 
@@ -88,11 +88,11 @@ export default function FluidSimulation() {
             </p>
 
             <p>
-                Every pixel in the secret image is split into m subpixels in each share using matrices to determine the color of the pixels. 
+                Every pixel in the secret image is split into m subpixels in each share using certain matrices to determine the color of the subpixels. 
             </p>
 
             <p>
-                For a given white pixel in the secret image, we use the column permuatations of the following matrix to determine the color of the subpixels of this white pixel in each share:
+                For a given white pixel in the secret image, we use the column permutations of the following matrix to determine the color of the subpixels of this white pixel in each share:
             </p>
     
             <Latex expression={`\\begin{bmatrix} 1 & 0 & \\ldots & 0 \\\\ 1 & 0 & \\ldots & 0 \\\\ \\vdots \\\\ 1 & 0 & \\ldots & 0 \\end{bmatrix}`}/>
@@ -100,7 +100,7 @@ export default function FluidSimulation() {
             <p>It has n rows and m columns, where n is the number of shares and m is the number of subpixels per pixel. </p>
 
             <p>
-                For a given black pixel in the secret image, we use the column permuatations of the following matrix:
+                For a given black pixel in the secret image, we use the column permutations of the following matrix:
             </p>
 
             <Latex expression={`\\begin{bmatrix} 1 & 0 & \\ldots & 0 \\\\ 0 & 1 & \\ldots & 0 \\\\ \\vdots \\\\ 0 & 0 & \\ldots & 1 \\end{bmatrix}`}/>            
@@ -112,12 +112,12 @@ export default function FluidSimulation() {
                 End product and Source Code
             </h1>
 
-            <iframe src="https://editor.p5js.org/Ayaan-Surkhi/full/WyD_bCoDt"></iframe>
+            <iframe className={styles.vis_crypt_ifr} src="https://editor.p5js.org/Ayaan-Surkhi/full/WyD_bCoDt"></iframe>
 
             <p>
                 What we see above is our secret image, and 2 shares we  generated from it. 
-                We use these 2 shares to reconstruct the secret image (scroll below in the sketch above to see newly constructed secret image).
-                Why it looks a bit faded and larger will be discussed as we discuss the implementation.
+                We use these 2 shares to reconstruct the secret image.
+                Why it looks a bit faded and larger will be discussed in a little bit.
             </p>
 
             <p>
@@ -132,7 +132,7 @@ export default function FluidSimulation() {
             </h1>
 
             <p>
-                Out implementation can be broken into a couple main parts:
+                Our implementation can be broken into a couple main parts:
             </p>
 
             <p>1. Splitting the secret into n shares</p>
@@ -171,12 +171,12 @@ export default function FluidSimulation() {
             </p>
 
             <p>
-                Conceptualy an indivisual share in the shares array is a matrix structured such that
+                Conceptualy an individual share in the shares array is a matrix structured such that
                 for each (i, j) pixel in the secret image, we store m subpixels for it in each share.
             </p>
 
             <p>
-                Implementation wise this corresponds to each share being stored as a 2D array with with dimensions H rows and (W * m) columns.
+                Implementation wise this corresponds to each share being stored as a 2D array with dimensions H rows and (W * m) columns.
             </p>
 
             <p> 
@@ -186,7 +186,7 @@ export default function FluidSimulation() {
             <CodeBlock code={second} language="javascript" filename="shares.js" />
 
             <p>
-                To handle permuations of matrix we add a helper function shuffleArray()
+                To handle permutations of matrix we add a helper function shuffleArray()
             </p>
 
             <CodeBlock code={third} language="javascript" filename="shares.js" />
@@ -207,7 +207,7 @@ export default function FluidSimulation() {
             <p>
                 Continuing inside genShares(), we go over each pixel in the secret image.
                 If it is white then we shuffle the baseRow array and assign it to the corresponding row in each share.
-                The column entry [c*m + k] in the share corresponds to the k-th subpixel of column c in the secret image (It is one of m subpixels of pixel ar row r and column c in the secret image).
+                The column entry [c*m + k] in the share corresponds to the k-th subpixel of column c in the secret image (It is one of m subpixels of pixel at row r and column c in the secret image).
             </p>
 
             <CodeBlock code={sixth} language="javascript" filename="shares.js" />
@@ -221,7 +221,7 @@ export default function FluidSimulation() {
 
             <CodeBlock code={seventh} language="javascript" filename="impose.js" />
             <p>
-                The key idea to figure the secret out is to go over correspoding pixels in the two shares and perform XOR operation on them, if either of the pixels is black(1) then the resulting pixel will be black(), otherwise it will be white(0).
+                The key idea to figure the secret out is to go over corresponding pixels in the two shares and perform OR operation on them, if either of the pixels is black(1) then the resulting pixel will be black(1), otherwise it will be white(0).
             </p>
 
             <h1>
@@ -231,7 +231,7 @@ export default function FluidSimulation() {
             <CodeBlock code={eighth} language="javascript" filename="impose.js" />
             <p>
                 gridToImage() is a helper function that goes over the grid (share or decoded secret)
-                and converts is such that we see it as a black and white image on the canvas.
+                and converts it such that we see it as a black and white image on the canvas.
             </p>
 
             <CodeBlock code={ninth} language="javascript" filename="sketch.js" />
@@ -260,7 +260,7 @@ export default function FluidSimulation() {
             </p>
 
             <p>
-                This technique is a one-time pad encryption (it requires m to be atleast as large as n),
+                This technique is a one-time pad encryption (it requires m to be at least as large as n),
                 meaning one share can never decrypt the secret, and it is information-theoretically secure.
             </p>
 

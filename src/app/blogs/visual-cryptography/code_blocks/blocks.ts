@@ -164,7 +164,7 @@ export const eighth = `const gridToImage = (grid) => {
 export const ninth = `
 async function setup() {
 ...
-shares = genShares(secretGrid, n, m);
+  shares = genShares(secretGrid, n, m);
   background(0);
 
   let decodedGrid = stackTwoShares(shares[0], shares[1]);
