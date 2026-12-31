@@ -7,8 +7,8 @@ import Image from "next/image";
 
 const links = [
   { href: "/blogs", label: "Blogs" },
-  { href: "/contact", label: "Contact" },
   { href: "/art", label: "Art" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
